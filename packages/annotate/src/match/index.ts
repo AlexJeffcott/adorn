@@ -1,4 +1,11 @@
-import { getMapAsString, dedupList, diffLists, getSkipChars, getWordChars } from './utils';
+import {
+	getMapAsString,
+	dedupList,
+	diffLists,
+	getSkipChars,
+	isWordCharAt,
+	isWordCharBefore
+} from './utils';
 
 type Trie = Map<string, Trie | string>;
 type KwListMap = Map<string, string[]>;
@@ -12,7 +19,6 @@ type Opts = {
 
 export class Match {
 	private readonly _kw: '_kw_';
-	private wordChars: Set<string>;
 	private skipChars: Set<string>;
 	private readonly trieCI: Trie;
 	private readonly trieCS: Trie;
@@ -20,7 +26,6 @@ export class Match {
 
 	constructor(insensitive: KwListMap | null, sensitive: KwListMap | null, opts: Opts) {
 		this._kw = '_kw_';
-		this.wordChars = getWordChars();
 		this.skipChars = getSkipChars();
 		this.trieCI = new Map();
 		this.trieCS = new Map();
@@ -136,50 +141,45 @@ export class Match {
 	}
 
 	getMatchIndexes(sentence: string) {
-		const idsWithIndexes: Array<[string, number, number]> = [];
-		const len = sentence.length;
+		const matches: Array<[string, number, number]> = [];
+		this.collectMatches(sentence, this.trieCI, matches);
+		this.collectMatches(sentence, this.trieCS, matches);
+		return matches.sort((a, b) => a[1] - b[1]);
+	}
 
-		const parse = (caseSensitive: boolean) => {
-			let currentTrie = caseSensitive ? this.trieCS : this.trieCI;
-			let found: [string, number, number] = ['', -1, -1];
-
-			for (let i = 0; i <= len; i++) {
-				const char = sentence[i];
-				const prevChar = sentence[i - 1];
-				const nextChar = sentence[i + 1];
-				const charIsNotAWordChar = !this.wordChars.has(char);
-				const prevCharIsNotAWordChar = !this.wordChars.has(prevChar);
-				const nextCharIsNotAWordChar = !this.wordChars.has(nextChar);
-
-				const hasChar = currentTrie.has(char);
-
-				if (this.opts.shouldSkipChars && this.skipChars.has(char)) continue;
-
-				if (!hasChar) {
-					// if the current char in the sentence does not have an entry in the currentTrie
-					if (found[0] && found[1] >= 0 && found[2] >= 0 && charIsNotAWordChar) {
-						idsWithIndexes.push(found);
-					}
-
-					currentTrie = caseSensitive ? this.trieCS : this.trieCI;
-					found = ['', -1, -1];
-					if (currentTrie.has(char)) i = i - 1;
-					continue;
-				}
-
-				if (found[1] < 0 && prevCharIsNotAWordChar) found[1] = i;
-
-				currentTrie = currentTrie.get(char) as Trie;
-				if (currentTrie.has(this._kw) && nextCharIsNotAWordChar) {
-					found = [currentTrie.get(this._kw) as string, found[1], i];
-				}
+	private collectMatches(sentence: string, root: Trie, matches: Array<[string, number, number]>) {
+		let start = 0;
+		while (start < sentence.length) {
+			const found =
+				root.has(sentence[start]) && !isWordCharBefore(sentence, start)
+					? this.longestMatchAt(sentence, start, root)
+					: undefined;
+			if (found) {
+				matches.push(found);
+				start = found[2] + 1;
+			} else {
+				start++;
 			}
-		};
+		}
+	}
 
-		if (this.trieCI !== null) parse(false);
-		if (this.trieCS !== null) parse(true);
-
-		return idsWithIndexes.sort((a, b) => a[1] - b[1]);
+	private longestMatchAt(
+		sentence: string,
+		start: number,
+		root: Trie
+	): [string, number, number] | undefined {
+		let trie = root;
+		let longest: [string, number, number] | undefined;
+		for (let i = start; i < sentence.length; i++) {
+			const char = sentence[i];
+			if (this.opts.shouldSkipChars && this.skipChars.has(char)) continue;
+			const next = trie.get(char);
+			if (next === undefined) break;
+			trie = next as Trie;
+			const id = trie.get(this._kw);
+			if (typeof id === 'string' && !isWordCharAt(sentence, i + 1)) longest = [id, start, i];
+		}
+		return longest;
 	}
 
 	extractMatchIds(sentence: string) {

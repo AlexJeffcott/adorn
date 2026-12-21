@@ -1,15 +1,22 @@
-const getChars = (start: number, end: number, ascii: boolean): string[] => {
-	const temp = [];
-	for (let i = start; i <= end; i++) {
-		temp.push(ascii ? String.fromCharCode(i) : i.toString());
-	}
-	return temp;
+const wordCharacter = /[\p{L}\p{M}\p{N}\p{Pc}]/u;
+const writtenWithoutSpaces =
+	/[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Thai}\p{scx=Lao}\p{scx=Khmer}\p{scx=Myanmar}]/u;
+
+const isWordCodePoint = (codePoint: number | undefined): boolean => {
+	if (codePoint === undefined) return false;
+	const char = String.fromCodePoint(codePoint);
+	return wordCharacter.test(char) && !writtenWithoutSpaces.test(char);
 };
 
-export const getWordChars = (): Set<string> =>
-	new Set([...getChars(0, 9, false), ...getChars(65, 90, true), ...getChars(97, 122, true), '_']);
+export const isWordCharAt = (text: string, index: number): boolean =>
+	isWordCodePoint(text.codePointAt(index));
 
-export const getSkipChars = (): Set<string> => new Set(getChars(9, 13, true));
+export const isWordCharBefore = (text: string, index: number): boolean => {
+	const pair = text.codePointAt(index - 2);
+	return isWordCodePoint(pair !== undefined && pair > 0xffff ? pair : text.codePointAt(index - 1));
+};
+
+export const getSkipChars = (): Set<string> => new Set(['\t', '\n', '\v', '\f', '\r']);
 
 export const replacer = (key: any, value: any): any => {
 	if (value instanceof Map) {

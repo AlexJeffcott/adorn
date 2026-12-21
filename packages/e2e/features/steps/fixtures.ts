@@ -6,7 +6,12 @@ import { ORIGIN } from './origin';
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 export const TAG = 'x-annotate';
 
-const LANGUAGES: Record<string, string> = { Latin: 'la', Hebrew: 'he' };
+const LANGUAGES: Record<string, string> = {
+	Latin: 'la',
+	Hebrew: 'he',
+	Russian: 'ru',
+	Japanese: 'ja'
+};
 const DIRECTIONS: Record<string, string> = { 'left-to-right': 'ltr', 'right-to-left': 'rtl' };
 
 export type Keyword = { id: string; keyword: string; case: 'any' | 'exact' };

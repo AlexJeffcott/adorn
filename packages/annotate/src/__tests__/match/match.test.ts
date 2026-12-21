@@ -178,6 +178,41 @@ describe('match should', () => {
 			const res = match.getMatchIndexes(text);
 			expect(JSON.stringify(res)).toBe(JSON.stringify([['following-with-space', 2, 4]]));
 		});
+		it('with a keyword that prefixes a longer keyword', () => {
+			const match = new Match(
+				new Map([
+					['2', ['ut pulsi']],
+					['3', ['ut pulsi recurrant']]
+				]),
+				null,
+				{ tag: 'x-a' }
+			);
+			expect(match.getMatchIndexes('ut pulsi nunc')).toEqual([['2', 0, 7]]);
+			expect(match.getMatchIndexes('ut pulsi recurrantes')).toEqual([['2', 0, 7]]);
+			expect(match.getMatchIndexes('ut pulsi recurrant')).toEqual([['3', 0, 17]]);
+		});
+		it('with a keyword that starts inside a failed longer keyword', () => {
+			const match = new Match(
+				new Map([
+					['phrase', ['a bc']],
+					['b', ['b']]
+				]),
+				null,
+				{ tag: 'x-a' }
+			);
+			expect(match.getMatchIndexes('a b')).toEqual([['b', 2, 2]]);
+		});
+		it.each([
+			['Hebrew', 'שלום', 'אבשלום שלום', [['1', 7, 10]]],
+			['Russian', 'мир', 'Мировой мир', [['1', 8, 10]]],
+			['Latin with a combining accent', 'cafe', 'cafe\u0301 cafe', [['1', 6, 9]]],
+			['a letter outside the Basic Multilingual Plane', 'ab', '\u{1D49C}ab ab', [['1', 5, 6]]],
+			['Japanese, written without spaces', '東京', '東京都', [['1', 0, 1]]],
+			['Thai, written without spaces', 'ไทย', 'ประเทศไทย', [['1', 6, 8]]]
+		])('with word boundaries in %s', (_script, keyword, text, expected) => {
+			const match = new Match(new Map([['1', [keyword]]]), null, { tag: 'x-a' });
+			expect(match.getMatchIndexes(text)).toEqual(expected as Array<[string, number, number]>);
+		});
 		it('with skipChars', () => {
 			const text = 'abc \nabc';
 			const ipsumCaseInsensitive = new Map([['ci', ['abc', 'abc abc']]]);

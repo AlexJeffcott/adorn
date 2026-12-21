@@ -31,15 +31,22 @@ Feature: Annotating a page
 
   Rule: adorn matches whole words and phrases
 
-    Scenario: A keyword inside a longer word is not annotated
-      Given the author annotates these keywords:
-        | id | keyword  | case |
-        | 1  | quamquam | any  |
-      And the page has the paragraph "Quamquambambam non est quamquam."
+    Scenario Outline: A keyword inside a longer word is not annotated
+      Given the page is in <language>, which reads <direction>
+      And the author annotates these keywords:
+        | id | keyword   | case |
+        | 1  | <keyword> | any  |
+      And the page has the paragraph "<paragraph>"
       When a reader opens the page
       Then the page has exactly these annotations:
-        | text     | id |
-        | quamquam | 1  |
+        | text        | id |
+        | <annotated> | 1  |
+
+      Examples:
+        | language | direction     | keyword  | paragraph                         | annotated |
+        | Latin    | left-to-right | quamquam | Quamquambambam non est quamquam.  | quamquam  |
+        | Hebrew   | right-to-left | שלום     | אבשלום אינו שלום.                 | שלום      |
+        | Russian  | left-to-right | мир      | Мировой порядок ещё не мир.       | мир       |
 
     Scenario: A phrase is annotated as one element
       Given the author annotates these keywords:
@@ -61,6 +68,30 @@ Feature: Annotating a page
       Then the page has exactly these annotations:
         | text               | id |
         | Ut pulsi recurrant | 3  |
+
+    Scenario: A keyword that begins a longer keyword is annotated on its own
+      Given the author annotates these keywords:
+        | id | keyword            | case |
+        | 2  | ut pulsi           | any  |
+        | 3  | ut pulsi recurrant | any  |
+      And the page has the paragraph "Ut pulsi nunc manent."
+      When a reader opens the page
+      Then the page has exactly these annotations:
+        | text     | id |
+        | Ut pulsi | 2  |
+
+  Rule: In a script written without spaces, a keyword matches inside running text
+
+    Scenario: A Japanese keyword is annotated inside a sentence
+      Given the page is in Japanese, which reads left-to-right
+      And the author annotates these keywords:
+        | id | keyword | case |
+        | 1  | 東京    | any  |
+      And the page has the paragraph "東京都に住んでいます。"
+      When a reader opens the page
+      Then the page has exactly these annotations:
+        | text | id |
+        | 東京 | 1  |
 
   Rule: Annotation changes no text and no control
 
