@@ -27,9 +27,10 @@
 	],
 	"scripts": {
 		"build": "bun run --filter '*' build",
-		"clean": "rm -rf node_modules packages/*/node_modules packages/*/build packages/*/dist",
-		"verify": "bun fmt --check && bun lint && bun check && bun test && bun run build && bun scripts/verify-package.ts",
-		"prepare": "husky"
+		"clean": "rm -rf node_modules packages/*/node_modules packages/*/build packages/*/dist packages/*/.features-gen packages/*/test-results",
+		"verify": "bun fmt --check && bun lint && bun check && bun test && bun run build && bun scripts/verify-package.ts && bun run e2e",
+		"prepare": "husky",
+		"e2e": "bun run --cwd packages/e2e e2e"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "21.3.0",

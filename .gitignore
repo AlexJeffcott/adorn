@@ -4,3 +4,6 @@
 node_modules
 lerna-debug.log
 coverage-*
+.features-gen
+test-results
+playwright-report

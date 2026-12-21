@@ -1,5 +1,11 @@
 {
-	"include": ["packages/*/src", "packages/*/*.ts", "scripts", "commitlint.config.ts"],
+	"include": [
+		"packages/*/src",
+		"packages/*/*.ts",
+		"packages/*/features",
+		"scripts",
+		"commitlint.config.ts"
+	],
 	"compilerOptions": {
 		"target": "ESNext",
 		"module": "Preserve",
