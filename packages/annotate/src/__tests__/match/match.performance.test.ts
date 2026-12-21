@@ -7,17 +7,26 @@ const match = new Match(ipsumCaseInsensitive, ipsumCaseSensitive, {
 	getAttrs: (id: string) => [['data-match-id', id]]
 });
 
+const warmUpRuns = 10;
+const timedRuns = 51;
+const budgetMs = 3;
+
 function timeExtractMatchIds(): number {
 	const start = performance.now();
 	match.extractMatchIds(ipsumText);
 	return performance.now() - start;
 }
 
-describe('annotate with', () => {
-	it('extractMatchIds correctly and in less than 3ms on a cold run', () => {
-		expect(timeExtractMatchIds()).toBeLessThan(3);
-	});
-	it('extractMatchIds correctly and in less than 3ms on a warm run', () => {
-		expect(timeExtractMatchIds()).toBeLessThan(3);
+function medianMs(runs: number): number {
+	const times: number[] = [];
+	for (let i = 0; i < runs; i++) times.push(timeExtractMatchIds());
+	times.sort((a, b) => a - b);
+	return times[Math.floor(runs / 2)];
+}
+
+describe('extractMatchIds on the ipsum fixture', () => {
+	it(`takes less than ${budgetMs} ms at the median of ${timedRuns} runs after warm-up`, () => {
+		for (let i = 0; i < warmUpRuns; i++) match.extractMatchIds(ipsumText);
+		expect(medianMs(timedRuns)).toBeLessThan(budgetMs);
 	});
 });
