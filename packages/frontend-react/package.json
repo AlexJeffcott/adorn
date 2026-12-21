@@ -5,9 +5,8 @@
 	"license": "MIT",
 	"type": "module",
 	"scripts": {
-		"start": "vite",
-		"build": "vite build",
-		"preview": "vite preview"
+		"start": "bun serve.ts",
+		"build": "bun build ./index.html --outdir dist --minify --splitting"
 	},
 	"dependencies": {
 		"@fairfox/adorn": "workspace:*",
@@ -21,8 +20,6 @@
 		"@testing-library/react": "16.3.3",
 		"@testing-library/user-event": "14.6.15",
 		"@types/react": "19.3.4",
-		"@types/react-dom": "19.3.0",
-		"@vitejs/plugin-react": "6.3.1",
-		"vite": "8.4.5"
+		"@types/react-dom": "19.3.0"
 	}
 }
