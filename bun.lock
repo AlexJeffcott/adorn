@@ -15,7 +15,7 @@
     },
     "packages/annotate": {
       "name": "@fairfox/adorn",
-      "version": "1.0.24",
+      "version": "1.0.25",
       "dependencies": {
         "lodash.throttle": "4.1.1",
       },
@@ -27,7 +27,7 @@
     },
     "packages/frontend-react": {
       "name": "frontend-react",
-      "version": "1.0.24",
+      "version": "1.0.25",
       "dependencies": {
         "@fairfox/adorn": "workspace:*",
         "@fairfox/test-utils": "workspace:*",
@@ -47,7 +47,7 @@
     },
     "packages/test-utils": {
       "name": "@fairfox/test-utils",
-      "version": "1.0.24",
+      "version": "1.0.25",
     },
   },
   "packages": {
