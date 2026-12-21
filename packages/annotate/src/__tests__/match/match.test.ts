@@ -1,27 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import inspector from 'inspector';
-import fs from 'fs';
 import { Match } from '../../';
 import { getMapAsString } from '../../match/utils';
 
 describe('match should', () => {
 	describe('create trie', () => {
-		it.skip('with nice heap', () => {
-			const session = new inspector.Session();
-			const fd = fs.openSync('profile.heapsnapshot', 'w');
-
-			session.connect();
-
-			session.on('HeapProfiler.addHeapSnapshotChunk', (m) => {
-				fs.writeSync(fd, m.params.chunk);
-			});
-
-			session.post('HeapProfiler.takeHeapSnapshot', undefined, (err) => {
-				session.disconnect();
-				fs.closeSync(fd);
-			});
-		});
-
 		it('with correct stringified representation', () => {
 			const ipsumCaseInsensitive = new Map([['ci', ['abc', 'def', 'ghi jkl', 'mnop-qr2']]]);
 			const ipsumCaseSensitive = new Map([['cs', ['ZXY', 'VUT']]]);

@@ -72,7 +72,7 @@ export class TextNodesFromDOM {
 	};
 
 	watchDOM = (watchDOMCB: (nodes: Node[]) => void): MutationObserver => {
-		const mutationFilter = (mutations: MutationRecord[], observer: MutationObserver): void => {
+		const mutationFilter = (mutations: MutationRecord[]): void => {
 			for (const mutation of mutations) {
 				if (mutation.type === 'childList' && mutation.addedNodes[0]) {
 					const n = mutation.addedNodes[0];

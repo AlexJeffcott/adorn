@@ -1,6 +1,6 @@
 import { getMapAsString, dedupList, diffLists, getSkipChars, getWordChars } from './utils';
 
-type Trie = Map<string | '_kw_', Trie | string>;
+type Trie = Map<string, Trie | string>;
 type KwListMap = Map<string, string[]>;
 type Opts = {
 	tag: string;
@@ -74,9 +74,11 @@ export class Match {
 			} else {
 				const lowercaseChar = char.toLowerCase();
 				const uppercaseChar = char.toUpperCase();
-				let lowercaseTrie = currentTrie.get(lowercaseChar);
-				if (!lowercaseTrie) currentTrie.set(lowercaseChar, new Map());
-				lowercaseTrie = currentTrie.get(lowercaseChar) as Trie; // trust that the value to the key char is always a Trie
+				let lowercaseTrie = currentTrie.get(lowercaseChar) as Trie | undefined;
+				if (!lowercaseTrie) {
+					lowercaseTrie = new Map();
+					currentTrie.set(lowercaseChar, lowercaseTrie);
+				}
 				if (!currentTrie.get(uppercaseChar)) currentTrie.set(uppercaseChar, lowercaseTrie);
 				currentTrie = lowercaseTrie;
 			}
@@ -140,7 +142,6 @@ export class Match {
 		const parse = (caseSensitive: boolean) => {
 			let currentTrie = caseSensitive ? this.trieCS : this.trieCI;
 			let found: [string, number, number] = ['', -1, -1];
-			let hasChar = false;
 
 			for (let i = 0; i <= len; i++) {
 				const char = sentence[i];
@@ -150,7 +151,7 @@ export class Match {
 				const prevCharIsNotAWordChar = !this.wordChars.has(prevChar);
 				const nextCharIsNotAWordChar = !this.wordChars.has(nextChar);
 
-				hasChar = currentTrie.has(char);
+				const hasChar = currentTrie.has(char);
 
 				if (this.opts.shouldSkipChars && this.skipChars.has(char)) continue;
 
