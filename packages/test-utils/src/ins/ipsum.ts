@@ -12,7 +12,7 @@ const makeMap = (_list: string[], label: 'ci' | 'cs'): Map<string, string[]> => 
 	const list = Array.from(new Set(_list));
 	const mockMap = new Map();
 
-	for (let i = 0; i < list.length; ) {
+	for (let i = 0; i < list.length;) {
 		const quarterLength = list.length / 4;
 		const firstHalf = i < quarterLength * 2;
 		const lastQuarter = i >= quarterLength * 3;

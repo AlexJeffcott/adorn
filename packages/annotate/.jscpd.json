@@ -1,9 +1,0 @@
-{
-	"threshold": 10,
-	"reporters": ["html", "console"],
-	"format": "typescript",
-	"include": ["src/**/*"],
-	"ignore": ["**/__tests__"],
-	"absolute": false,
-	"gitignore": true
-}

@@ -1,7 +1,4 @@
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
-
-npm run clean
-npm run bootstrap:ci
-npm run emit
-npm run lint
+bun fmt --check
+bun lint
+bun check
+bun test

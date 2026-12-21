@@ -44,7 +44,7 @@ export class Match {
 		) {
 			if (Array.isArray(opts.elementMethods) && opts.elementMethods.length) {
 				const { element } = opts;
-				// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/restrict-template-expressions
+				// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
 				opts.elementMethods.forEach(([methodName, fn]) => (element.prototype[methodName] = fn));
 			}
 			window.customElements.define(opts.tag, opts.element);

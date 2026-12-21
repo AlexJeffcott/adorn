@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'bun:test';
 import { Match } from '../../';
 
 describe('match should', () => {
@@ -18,18 +18,18 @@ describe('match should', () => {
 
 	it('makes trie correctly', () => {
 		const { trieAsString } = match.getDetails();
-		expect(trieAsString).to.equal(
+		expect(trieAsString).toBe(
 			'CI ===> [] || CS ===> [["a",[["b",[["_kw_","1"],["c",[[" ",[["d",[["e",[["f",[["_kw_","2"]]]]]]]]]]]]]]]]'
 		);
 	});
 
 	it('getMatchIndexes correctly', () => {
 		const res = match.getMatchIndexes(str);
-		expect(JSON.stringify(res)).to.equal(JSON.stringify(matches));
+		expect(JSON.stringify(res)).toBe(JSON.stringify(matches));
 	});
 
 	it('wrapKwsWithHtml correctly', () => {
 		const res = match.wrapKwsWithHtml(str);
-		expect(res).to.equal(replacedHtml);
+		expect(res).toBe(replacedHtml);
 	});
 });

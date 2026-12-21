@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, expect, it } from 'bun:test';
 import inspector from 'inspector';
 import fs from 'fs';
 import { Match } from '../../';
@@ -30,7 +30,7 @@ describe('match should', () => {
 				getAttrs: (id: string) => [['data-match-id', id]]
 			});
 			const { trieAsString } = match.getDetails();
-			expect(trieAsString).to.equal(
+			expect(trieAsString).toBe(
 				'CI ===> [["a",[["b",[["c",[["_kw_","ci"]]],["C",[["_kw_","ci"]]]]],["B",[["c",[["_kw_","ci"]]],["C",[["_kw_","ci"]]]]]]],["A",[["b",[["c",[["_kw_","ci"]]],["C",[["_kw_","ci"]]]]],["B",[["c",[["_kw_","ci"]]],["C",[["_kw_","ci"]]]]]]],["d",[["e",[["f",[["_kw_","ci"]]],["F",[["_kw_","ci"]]]]],["E",[["f",[["_kw_","ci"]]],["F",[["_kw_","ci"]]]]]]],["D",[["e",[["f",[["_kw_","ci"]]],["F",[["_kw_","ci"]]]]],["E",[["f",[["_kw_","ci"]]],["F",[["_kw_","ci"]]]]]]],["g",[["h",[["i",[[" ",[["j",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]],["J",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]]]]]],["I",[[" ",[["j",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]],["J",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]]]]]]]],["H",[["i",[[" ",[["j",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]],["J",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]]]]]],["I",[[" ",[["j",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]],["J",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]]]]]]]]]],["G",[["h",[["i",[[" ",[["j",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]],["J",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]]]]]],["I",[[" ",[["j",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]],["J",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]]]]]]]],["H",[["i",[[" ",[["j",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]],["J",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]]]]]],["I",[[" ",[["j",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]],["J",[["k",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]],["K",[["l",[["_kw_","ci"]]],["L",[["_kw_","ci"]]]]]]]]]]]]]]],["m",[["n",[["o",[["p",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]],["P",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]]]],["O",[["p",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]],["P",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]]]]]],["N",[["o",[["p",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]],["P",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]]]],["O",[["p",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]],["P",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]]]]]]]],["M",[["n",[["o",[["p",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]],["P",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]]]],["O",[["p",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]],["P",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]]]]]],["N",[["o",[["p",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]],["P",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]]]],["O",[["p",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]],["P",[["-",[["q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]],["Q",[["r",[["2",[["_kw_","ci"]]]]],["R",[["2",[["_kw_","ci"]]]]]]]]]]]]]]]]]] || CS ===> [["Z",[["X",[["Y",[["_kw_","cs"]]]]]]],["V",[["U",[["T",[["_kw_","cs"]]]]]]]]'
 			);
 		});
@@ -42,7 +42,7 @@ describe('match should', () => {
 					tag: 'x-a',
 					getAttrs: (id: string) => [['data-match-id', id]]
 				});
-			expect(iThrowError).to.throw(Error, 'lower-cased case-insensitive map contains duplicates');
+			expect(iThrowError).toThrow('lower-cased case-insensitive map contains duplicates');
 		});
 
 		it('with error when has duplicate CS kws', () => {
@@ -52,7 +52,7 @@ describe('match should', () => {
 					tag: 'x-a',
 					getAttrs: (id: string) => [['data-match-id', id]]
 				});
-			expect(iThrowError).to.throw(Error, 'case-sensitive map contains duplicates');
+			expect(iThrowError).toThrow('case-sensitive map contains duplicates');
 		});
 
 		it('without error when has duplicate lowercase CS kws', () => {
@@ -62,7 +62,7 @@ describe('match should', () => {
 					tag: 'x-a',
 					getAttrs: (id: string) => [['data-match-id', id]]
 				});
-			expect(iThrowError).not.to.throw(Error);
+			expect(iThrowError).not.toThrow();
 		});
 
 		it('with error when has clash between CI and CS kws', () => {
@@ -73,8 +73,7 @@ describe('match should', () => {
 					tag: 'x-a',
 					getAttrs: (id: string) => [['data-match-id', id]]
 				});
-			expect(iThrowError).to.throw(
-				Error,
+			expect(iThrowError).toThrow(
 				'merged lower-cased case-insensitive list and deduped lower-cased case-sensitive map contains duplicates => ["abc"]'
 			);
 		});
@@ -94,7 +93,7 @@ describe('match should', () => {
 			});
 
 			const res = match.getMatchIndexes(text);
-			expect(JSON.stringify(res)).to.equal(
+			expect(JSON.stringify(res)).toBe(
 				JSON.stringify([
 					['ci', 0, 2],
 					['ci', 31, 33],
@@ -119,7 +118,7 @@ describe('match should', () => {
 			});
 
 			const res = match.getMatchIndexes(text);
-			expect(JSON.stringify(res)).to.equal(
+			expect(JSON.stringify(res)).toBe(
 				JSON.stringify([
 					['ci', 0, 2],
 					['ci', 31, 33],
@@ -141,7 +140,7 @@ describe('match should', () => {
 			});
 
 			const res = match.getMatchIndexes(text);
-			expect(JSON.stringify(res)).to.equal(
+			expect(JSON.stringify(res)).toBe(
 				JSON.stringify([
 					['ci', 0, 2],
 					['ci', 7, 9],
@@ -161,7 +160,7 @@ describe('match should', () => {
 			});
 
 			const res = match.getMatchIndexes(text);
-			expect(JSON.stringify(res)).to.equal(
+			expect(JSON.stringify(res)).toBe(
 				JSON.stringify([
 					['long', 0, 3],
 					['short', 5, 7],
@@ -181,7 +180,7 @@ describe('match should', () => {
 			});
 
 			const res = match.getMatchIndexes('ab but not abc');
-			expect(JSON.stringify(res)).to.equal(JSON.stringify([['1', 0, 1]]));
+			expect(JSON.stringify(res)).toBe(JSON.stringify([['1', 0, 1]]));
 		});
 		it('with a space in a semi-match before a real match', () => {
 			const text = 'a def';
@@ -195,7 +194,7 @@ describe('match should', () => {
 			});
 
 			const res = match.getMatchIndexes(text);
-			expect(JSON.stringify(res)).to.equal(JSON.stringify([['following-with-space', 2, 4]]));
+			expect(JSON.stringify(res)).toBe(JSON.stringify([['following-with-space', 2, 4]]));
 		});
 		it('with skipChars', () => {
 			const text = 'abc \nabc';
@@ -205,7 +204,7 @@ describe('match should', () => {
 				getAttrs: (id: string) => [['data-match-id', id]]
 			});
 			const res = match.getMatchIndexes(text);
-			expect(JSON.stringify(res)).to.equal(JSON.stringify([['ci', 0, 7]]));
+			expect(JSON.stringify(res)).toBe(JSON.stringify([['ci', 0, 7]]));
 		});
 	});
 
@@ -229,7 +228,7 @@ describe('match should', () => {
 				'QPT13rJz <x-a data-match-id="cs-0">Auyo</x-a> RIoVPLq9eSVO <x-a data-match-id="cs-1">xMwad</x-a> 3-qoli YJrJVuyDR <x-a data-match-id="ci-1">0tsNyfd2</x-a> xmwad JsFcwSeS8DZ pklv PckJ <x-a data-match-id="ci-0">vakgub </x-a> qAuyo';
 
 			const res = match.wrapKwsWithHtml(strOfRnd);
-			expect(res).to.equal(replacedHtml);
+			expect(res).toBe(replacedHtml);
 		});
 
 		it('wrapKwsWithHtml correctly again', () => {
@@ -245,7 +244,7 @@ describe('match should', () => {
 				'QPT13rJz <x-a data-match-id="cs-0">Auyo</x-a> RIoVPLq9eSVO xMwad 3-qoli YJrJVuyDR 0tsNyfd2 xmwad JsFcwSeS8DZ pklv PckJ vakgub Auyoq';
 
 			const res = match.wrapKwsWithHtml(strOfRnd);
-			expect(res).to.equal(replacedHtml);
+			expect(res).toBe(replacedHtml);
 		});
 	});
 
@@ -363,27 +362,27 @@ describe('match should', () => {
 
 		it('getMatchIndexes correctly', () => {
 			const res = match.getMatchIndexes(strOfRnd);
-			expect(JSON.stringify(res)).to.equal(JSON.stringify(matches));
+			expect(JSON.stringify(res)).toBe(JSON.stringify(matches));
 		});
 
 		it('extractMatchIds correctly', () => {
 			const res = match.extractMatchIds(strOfRnd);
-			expect(JSON.stringify(res)).to.equal(JSON.stringify(ids));
+			expect(JSON.stringify(res)).toBe(JSON.stringify(ids));
 		});
 
 		it('extractDirtyMatches correctly', () => {
 			const res = match.extractDirtyMatches(strOfRnd);
-			expect(getMapAsString(res)).to.equal(getMapAsString(dirtyMatchesMap));
+			expect(getMapAsString(res)).toBe(getMapAsString(dirtyMatchesMap));
 		});
 
 		it('replaceKws correctly', () => {
 			const res = match.replaceKws(strOfRnd);
-			expect(res).to.equal(replacedKws);
+			expect(res).toBe(replacedKws);
 		});
 
 		it('wrapKwsWithHtml correctly', () => {
 			const res = match.wrapKwsWithHtml(strOfRnd);
-			expect(res).to.equal(replacedHtml);
+			expect(res).toBe(replacedHtml);
 		});
 	});
 });

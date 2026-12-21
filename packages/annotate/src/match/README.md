@@ -4,7 +4,7 @@
 
 #### TODOs
 
-1. [~~check cs and ci maps do not clash~~]()
+1. [~~check cs and ci maps do not clash~~](<>)
    - if you have ci: 'abc' and cs: 'AB'|'aB' the trie will be fine:
    ```yaml
    a:
@@ -35,26 +35,26 @@
    - but if you have ci: 'abc' and cs: 'ABC'|'AbC' the trie will be which is not fine:
    ```yaml
    a:
-      b:
-         c:
-            _kw_: ci
-         C:
-            _kw_: ci
-      B:
-         c:
-            _kw_: ci
-         C:
-            _kw_: ci
+     b:
+       c:
+         _kw_: ci
+       C:
+         _kw_: ci
+     B:
+       c:
+         _kw_: ci
+       C:
+         _kw_: ci
    A:
-      b:
+     b:
+       c:
+         _kw_: ci
+       C:
+         _kw_: cs // this is not fine
+         _kw_: ci
+       B:
          c:
-            _kw_: ci
+           _kw_: ci
          C:
-            _kw_: cs // this is not fine
-            _kw_: ci
-         B:
-            c:
-               _kw_: ci
-            C:
-               _kw_: ci
+           _kw_: ci
    ```

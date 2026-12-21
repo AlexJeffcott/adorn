@@ -1,0 +1,22 @@
+{
+	"include": ["packages/*/src", "packages/*/*.ts", "scripts", "commitlint.config.ts"],
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "Preserve",
+		"moduleResolution": "bundler",
+		"lib": ["ESNext", "DOM", "DOM.Iterable"],
+		"types": ["bun"],
+		"jsx": "react-jsx",
+		"strict": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"verbatimModuleSyntax": true,
+		"forceConsistentCasingInFileNames": true,
+		"useDefineForClassFields": true,
+		"paths": {
+			"@fairfox/adorn": ["./packages/annotate/src/index.ts"]
+		}
+	}
+}

@@ -22,7 +22,8 @@ export class TextNodesFromDOM {
 	getIsTextNodeInViewport = (node: Node) => {
 		this.range.selectNode(node);
 		const r = this.range.getBoundingClientRect();
-		const viewport = window.visualViewport;
+		const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+		const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
 
 		// node rect
 		const nodeTopRelativeToTopOfCurrentScreen = r.top;
@@ -34,9 +35,9 @@ export class TextNodesFromDOM {
 		const nodeHasDimensions = r.width > 0 && r.height > 0; // is the node 0 height or width?
 
 		const nodeIsTooHigh = nodeBottomRelativeToTopOfCurrentScreen <= 0;
-		const nodeIsTooLow = nodeTopRelativeToTopOfCurrentScreen >= viewport.height;
+		const nodeIsTooLow = nodeTopRelativeToTopOfCurrentScreen >= viewportHeight;
 		const nodeIsTooLeft = nodeLeftRelativeToCurrentScreen <= 0;
-		const nodeIsTooRight = nodeRightRelativeToCurrentScreen >= viewport.width;
+		const nodeIsTooRight = nodeRightRelativeToCurrentScreen >= viewportWidth;
 		const nodeIsWithinVisibleScreen =
 			!nodeIsTooHigh && !nodeIsTooLow && !nodeIsTooLeft && !nodeIsTooRight;
 
@@ -66,7 +67,6 @@ export class TextNodesFromDOM {
 				});
 			}
 		}, 500);
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-call
 		document.addEventListener('scroll', watchScrollCB, true);
 		return watchScrollCB;
 	};

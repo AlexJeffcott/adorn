@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { TextNodesFromDOM, Match, annotateDOM } from '@fairfox/adorn';
 import { ipsumCaseSensitive, ipsumCaseInsensitive } from '@fairfox/test-utils';
 import './index.css';

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, FC } from 'react';
+import { Suspense, lazy, type FC } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LazyLoader } from '../components';
 

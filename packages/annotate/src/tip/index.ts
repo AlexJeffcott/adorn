@@ -1,13 +1,13 @@
-import { createPopper, auto, Instance } from '@popperjs/core';
+import { createPopper, type Instance, type Options } from '@popperjs/core';
 
 const CARD_TAG_NAME = 'content-card';
 const MATCH_WRAPPER_CONTENT_ID_ATTR = 'data-content-id';
 const TOOLTIP_OPENED_EVENT = 'annotation_tooltip_opened';
 const ARROW_ID_SELECTOR = '#content-card-arrow';
 
-function getPopperOptions(arrow: HTMLElement) {
+function getPopperOptions(arrow: HTMLElement): Partial<Options> {
 	return {
-		placement: auto,
+		placement: 'auto',
 		modifiers: [
 			{ name: 'eventListeners', enabled: true },
 			{
